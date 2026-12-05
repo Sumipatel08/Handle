@@ -1,0 +1,108 @@
+{
+  "project_name": "MEGA Bulk Renamer Bot - Dashboard",
+  "app_type": "dashboard",
+  "theme": {
+    "default_mode": "dark",
+    "archetype": "THE PERFORMANCE PRO / COMMAND CENTER",
+    "colors": {
+      "background": "#090D16",
+      "surface": "#0F172A",
+      "surface_border": "#1E293B",
+      "surface_hover": "#1B273F",
+      "mega_red": "#E11D48",
+      "mega_red_glow": "rgba(225, 29, 72, 0.25)",
+      "accent_cyan": "#06B6D4",
+      "status_online": "#10B981",
+      "status_busy": "#F59E0B",
+      "status_error": "#EF4444",
+      "text_primary": "#F8FAFC",
+      "text_secondary": "#94A3B8",
+      "text_muted": "#64748B",
+      "terminal_bg": "#030712",
+      "terminal_text": "#38BDF8"
+    }
+  },
+  "typography": {
+    "header_font": "Outfit, sans-serif",
+    "body_font": "Plus Jakarta Sans, sans-serif",
+    "mono_font": "JetBrains Mono, monospace",
+    "google_fonts_url": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap",
+    "hierarchy": {
+      "page_title": "text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-100",
+      "section_title": "text-lg font-bold tracking-tight text-slate-200",
+      "card_value": "text-2xl sm:text-3xl font-black tracking-tight font-mono",
+      "label": "text-xs font-semibold uppercase tracking-wider text-slate-400"
+    }
+  },
+  "layout_and_grid": {
+    "style": "MODE B - High Density Telemetry Grid",
+    "container": "max-w-7xl mx-auto p-4 sm:p-6 lg:p-8 space-y-6",
+    "header_style": "sticky top-0 z-40 backdrop-blur-xl bg-[#090D16]/80 border-b border-slate-800/80 px-4 py-3.5",
+    "stats_grid": "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4",
+    "main_dashboard_grid": "grid grid-cols-1 lg:grid-cols-12 gap-6",
+    "recent_jobs_span": "lg:col-span-7 xl:col-span-8",
+    "live_logs_span": "lg:col-span-5 xl:col-span-4",
+    "quick_guide_span": "col-span-full"
+  },
+  "component_guidelines": {
+    "bot_status_card": {
+      "description": "Live pulse indicator showing Bot health, uptime, Telegram ping, active MEGA sessions, and fast rename worker count.",
+      "features": "Live animated pulsing LED dot (emerald for online), reconnect action button, speed graph sparkline."
+    },
+    "stats_cards": {
+      "cards": [
+        {"title": "Active Logged-in Users", "icon": "Users", "accent": "cyan", "data_testid": "stat-card-active-users"},
+        {"title": "Total Files Renamed", "icon": "FileCheck", "accent": "rose", "data_testid": "stat-card-total-renamed"},
+        {"title": "Active & Past Jobs", "icon": "FolderSync", "accent": "amber", "data_testid": "stat-card-total-jobs"},
+        {"title": "Avg Processing Speed", "icon": "Zap", "accent": "emerald", "data_testid": "stat-card-avg-speed"}
+      ]
+    },
+    "recent_jobs_table": {
+      "path": "src/components/RecentJobsTable.jsx",
+      "description": "Dense high-readability telemetry table showing rename jobs.",
+      "columns": ["User ID / Tag", "Rename Mode", "Target Folder", "Files", "Speed (f/s)", "Duration", "Status"],
+      "interactive": "Search input, mode selector dropdown, status filter, pause/cancel action tooltips."
+    },
+    "live_log_feed": {
+      "path": "src/components/LiveLogFeed.jsx",
+      "description": "Real-time terminal-style dark log streaming widget with auto-scroll, clear, filter by log level (INFO, WARN, ERROR, DEBUG), and search.",
+      "styling": "bg-[#030712] border border-slate-800 rounded-xl font-mono text-xs p-4 h-[380px] overflow-y-auto custom-scrollbar"
+    },
+    "bot_commands_panel": {
+      "path": "src/components/BotCommandsPanel.jsx",
+      "description": "Interactive command cheat-sheet with 1-click copy buttons for Telegram bot commands (/login, /rename, /pattern, /regex, /sequence, /case, /cancel, /status).",
+      "modes_highlighted": ["Prefix/Suffix", "Find & Replace", "Regex Search", "Sequential Numbering", "Case Conversion"]
+    },
+    "setup_deploy_guide": {
+      "path": "src/components/SetupDeployGuide.jsx",
+      "description": "Quick setup reference for bot deployment (Docker, Python venv, ENV variables guide, Telegram Bot Father token guide)."
+    }
+  },
+  "motion_and_interactions": {
+    "transitions": "transition-colors duration-200 ease-in-out, transition-opacity duration-150 ease-in-out",
+    "hover_effects": "hover:border-slate-700 hover:bg-slate-800/50 hover:shadow-lg hover:shadow-rose-950/10",
+    "micro_animations": "Animated pulse glow on status badge, smooth fade-in for live terminal logs, copy checkmark pop on command buttons."
+  },
+  "testing_and_data_attrs": {
+    "required": true,
+    "rules": "All interactive elements (buttons, inputs, filters, tabs, tables) MUST have data-testid attributes.",
+    "examples": [
+      "data-testid=\"bot-status-badge\"",
+      "data-testid=\"refresh-status-button\"",
+      "data-testid=\"search-jobs-input\"",
+      "data-testid=\"filter-mode-select\"",
+      "data-testid=\"terminal-log-search\"",
+      "data-testid=\"copy-command-btn-login\"",
+      "data-testid=\"deploy-guide-tab-docker\""
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Build a sleek, high-speed single-page dashboard in React (JSX) with Tailwind CSS.",
+    "Ensure dark mode by default with rich surface contrast (#090D16 background, #0F172A cards, #1E293B borders).",
+    "Use standard Lucide icons (@lucide/react or lucide-react) for icons.",
+    "Include a dynamic simulated live feed ticker / log stream for real-time feel with Pause/Play/Clear controls.",
+    "Provide interactive modals or tabs for rename mode explanations and quick setup guide.",
+    "Add sample realistic benchmark metrics for MEGA bulk renaming (e.g., 42.5 files/sec average, 14,280 files renamed, 312 jobs completed).",
+    "Ensure all buttons, tables, filters, and cards use kebab-case data-testid attributes for testing."
+  ]
+}

@@ -1,0 +1,18 @@
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes:
+      - mongo_data:/data/db
+  bot:
+    build: ./backend
+    restart: unless-stopped
+    volumes:
+      - /tmp/megabot-poller:/tmp/megabot-poller
+    env_file: ./backend/.env
+    environment:
+      MONGO_URL: mongodb://mongo:27017
+    depends_on:
+      - mongo
+volumes:
+  mongo_data:
