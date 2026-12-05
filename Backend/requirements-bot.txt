@@ -1,0 +1,7 @@
+python-telegram-bot==21.6
+httpx==0.28.1
+pycryptodome
+motor
+cryptography
+python-dotenv
+mega.py-v2==2.1.0
